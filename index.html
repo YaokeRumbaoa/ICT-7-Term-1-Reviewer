@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="description" content="ICT 7 Online Reviewer for Ramon Magsaysay (Cubao) High School Grade 7 Learners">
+  <title>ICT 7 Online Reviewer | Ramon Magsaysay (Cubao) HS</title>
+  
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-dark: #1e3a8a;
+      --primary-light: #3b82f6;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: white;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .school-badge {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Container */
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    /* View Sections */
+    .view-section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dashboard Grid */
+    .hero-card {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "💻";
+      position: absolute;
+      right: -10px;
+      bottom: -15px;
+      font-size: 6rem;
+      opacity: 0.15;
+    }
+
+    .hero-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 16px;
+    }
+
+    .quick-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      background: rgba(0,0,0,0.15);
+      padding: 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .quick-stat-item {
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    .grid-menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-light);
+    }
+
+    .menu-icon {
+      font-size: 2rem;
+      background: #eff6ff;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      color: var(--primary);
+    }
+
+    .menu-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .menu-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Common Card Styles */
+    .content-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #eff6ff;
+    }
+
+    /* Lesson Reviewer Tabs & Content */
+    .module-nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: thin;
+    }
+
+    .module-tab-btn {
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .module-tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .lesson-card {
+      margin-bottom: 20px;
+    }
+
+    .lesson-card h3 {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lesson-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+
+    .lesson-table th, .lesson-table td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .lesson-table th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+
+    .key-note {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .quick-check-box {
+      background: #fdf4ff;
+      border: 1px dashed #d946ef;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .quick-check-header {
+      font-weight: 700;
+      color: #a21caf;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Terms & Definitions */
+    .glossary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .term-card:hover {
+      border-color: var(--primary-light);
+    }
+
+    .term-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .term-name {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .term-def {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-top: 6px;
+    }
+
+    .term-key {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Flashcards */
+    .flashcard-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      perspective: 1000px;
+      min-height: 280px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--border);
+    }
+
+    .flashcard-front {
+      background: white;
+      color: var(--text);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+      color: white;
+      transform: rotateY(180deg);
+    }
+
+    .card-category-tag {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .flip-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    .flashcard-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Quiz Experience */
+    .quiz-progress-bar-container {
+      background: var(--border);
+      height: 8px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .choice-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary-light);
+      background: #f8fafc;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+      font-weight: 600;
+    }
+
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.selected .choice-letter {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Results Screen */
+    .results-hero {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: #eff6ff;
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .score-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .score-percent {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .explanation-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      background: white;
+    }
+
+    .explanation-item.is-correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .explanation-item.is-wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    /* Badges List */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+      background: white;
+    }
+
+    .badge-card.unlocked {
+      background: #fffbeb;
+      border-color: var(--accent);
+    }
+
+    .badge-icon {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .badge-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-status {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: white;
+      border-top: 1px solid var(--border);
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* QR Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (max-width: 600px) {
+      .hero-card { padding: 18px; }
+      .hero-title { font-size: 1.3rem; }
+      .grid-menu { grid-template-columns: 1fr; }
+      .quick-stats-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .stat-val { font-size: 1.1rem; }
+      .stat-lbl { font-size: 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header>
+    <div class="header-content">
+      <div>
+        <div class="school-badge">🏫 Ramon Magsaysay (Cubao) HS</div>
+        <div class="app-title">💻 ICT 7 Reviewer</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="showView('home')">🏠 Home</button>
+        <button class="icon-btn" onclick="openShareModal()">📲 Share</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. DASHBOARD / HOME -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-card">
+        <div class="hero-title">Grade 7 ICT Online Reviewer</div>
+        <div class="hero-subtitle">Master Hardware, Software, Malware & Microsoft Word!</div>
+        <div class="quick-stats-row">
+          <div class="quick-stat-item">
+            <div class="stat-val" id="dash-quizzes">0</div>
+            <div class="stat-lbl">Quizzes Taken</div>
+          </div>
+          <div class="quick-stat-item">
+            <div class="stat-val" id="dash-highest">0%</div>
+            <div class="stat-lbl">High Score</div>
+          </div>
+          <div class="quick-stat-item">
+            <div class="stat-val" id="dash-streak">0🔥</div>
+            <div class="stat-lbl">Streak</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-menu">
+        <div class="menu-card" onclick="showView('lessons')">
+          <div class="menu-icon">📚</div>
+          <div>
+            <h3>Review Lessons</h3>
+            <p>Read through 4 detailed modules with Quick Checks.</p>
+          </div>
+        </div>
+
+        <div class="menu-card" onclick="showView('flashcards')">
+          <div class="menu-icon">🧠</div>
+          <div>
+            <h3>Interactive Flashcards</h3>
+            <p>Memorize 50+ key terms with 3D flip study cards.</p>
+          </div>
+        </div>
+
+        <div class="menu-card" onclick="showView('quiz-setup')">
+          <div class="menu-icon">📝</div>
+          <div>
+            <h3>Practice Quiz</h3>
+            <p>Test your knowledge with randomized questions.</p>
+          </div>
+        </div>
+
+        <div class="menu-card" onclick="startChallengeMode()">
+          <div class="menu-icon">🎯</div>
+          <div>
+            <h3>Challenge Mode</h3>
+            <p>Solve tricky real-world scenarios and malware cases.</p>
+          </div>
+        </div>
+
+        <div class="menu-card" onclick="showView('glossary')">
+          <div class="menu-icon">📖</div>
+          <div>
+            <h3>Terms & Definitions</h3>
+            <p>Searchable glossary with audio text-to-speech.</p>
+          </div>
+        </div>
+
+        <div class="menu-card" onclick="showView('progress')">
+          <div class="menu-icon">📊</div>
+          <div>
+            <h3>My Progress & Badges</h3>
+            <p>Diagnose weak areas and earn achievement badges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REVIEW LESSONS VIEW -->
+    <section id="view-lessons" class="view-section">
+      <div class="section-header">
+        <h2>📚 Module Lessons</h2>
+        <button class="btn btn-secondary" onclick="showView('home')">Back</button>
+      </div>
+
+      <div class="module-nav">
+        <button class="module-tab-btn active" onclick="switchLessonTab(0)">Module 1: Hardware</button>
+        <button class="module-tab-btn" onclick="switchLessonTab(1)">Module 2: Software & People</button>
+        <button class="module-tab-btn" onclick="switchLessonTab(2)">Module 3: Malware & Viruses</button>
+        <button class="module-tab-btn" onclick="switchLessonTab(3)">Module 4: Microsoft Word</button>
+      </div>
+
+      <div id="lesson-content-area"></div>
+    </section>
+
+    <!-- 3. TERMS & DEFINITIONS GLOSSARY -->
+    <section id="view-glossary" class="view-section">
+      <div class="section-header">
+        <h2>📖 Terms & Definitions</h2>
+        <button class="btn btn-secondary" onclick="showView('home')">Back</button>
+      </div>
+
+      <div class="glossary-controls">
+        <input type="text" id="glossary-search" class="search-input" placeholder="🔍 Search any term or keyword..." oninput="filterGlossary()">
+        <select id="glossary-category" class="search-input" style="max-width: 200px;" onchange="filterGlossary()">
+          <option value="ALL">All Categories</option>
+          <option value="HARDWARE">Hardware & Concepts</option>
+          <option value="SOFTWARE">Software & Peopleware</option>
+          <option value="MALWARE">Malware & Viruses</option>
+          <option value="MSWORD">Microsoft Word</option>
+        </select>
+      </div>
+
+      <div id="glossary-list" class="term-grid"></div>
+    </section>
+
+    <!-- 4. FLASHCARDS -->
+    <section id="view-flashcards" class="view-section">
+      <div class="section-header">
+        <h2>🧠 Flashcards Study</h2>
+        <button class="btn btn-secondary" onclick="showView('home')">Back</button>
+      </div>
+
+      <div style="text-align:center; margin-bottom: 12px;">
+        <span id="flashcard-counter" style="font-weight:700; color:var(--text-muted);">Card 1 of 20</span>
+      </div>
+
+      <div class="flashcard-wrapper">
+        <div id="flashcard-card" class="flashcard-inner" onclick="flipFlashcard()">
+          <div class="flashcard-face flashcard-front">
+            <span class="card-category-tag badge-pill badge-blue" id="fc-category">Hardware</span>
+            <div id="fc-front-text" style="font-size:1.2rem; font-weight:700;">What is a CPU?</div>
+            <div class="flip-hint">👆 Tap card to reveal answer</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="card-category-tag badge-pill badge-amber">Definition</span>
+            <div id="fc-back-text" style="font-size:1rem; line-height:1.6;">Central Processing Unit: manages computer parts and performs arithmetic-logical operations. Known as the Brain of the computer.</div>
+            <div class="flip-hint">👆 Tap to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button class="btn btn-secondary" onclick="prevFlashcard()">⬅️ Prev</button>
+        <button class="btn btn-primary" onclick="flipFlashcard()">🔄 Flip</button>
+        <button class="btn btn-secondary" onclick="nextFlashcard()">Next ➡️</button>
+      </div>
+      <div style="display:flex; justify-content:center; gap:10px; margin-top:12px;">
+        <button class="btn btn-accent" onclick="shuffleFlashcards()">🔀 Shuffle</button>
+        <button class="btn btn-outline" onclick="speakCurrentCard()">🔊 Speak</button>
+      </div>
+    </section>
+
+    <!-- 5. QUIZ SETUP & EXPERIENCE -->
+    <section id="view-quiz-setup" class="view-section">
+      <div class="content-box" style="text-align: center; max-width: 500px; margin: 0 auto;">
+        <h2 style="color:var(--primary-dark); margin-bottom: 10px;">📝 Practice Quiz</h2>
+        <p style="color:var(--text-muted); margin-bottom: 20px;">Choose how many questions you want to practice today:</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;">
+          <button class="btn btn-outline" onclick="startQuiz(10)">⚡ Quick Quiz (10 Questions)</button>
+          <button class="btn btn-outline" onclick="startQuiz(20)">🎯 Standard Quiz (20 Questions)</button>
+          <button class="btn btn-outline" onclick="startQuiz(30)">🔥 Extended Quiz (30 Questions)</button>
+          <button class="btn btn-primary" onclick="startQuiz(999)">🏆 Master Challenge (All Questions)</button>
+        </div>
+
+        <button class="btn btn-secondary" onclick="showView('home')">Back to Dashboard</button>
+      </div>
+    </section>
+
+    <!-- ACTIVE QUIZ -->
+    <section id="view-quiz-active" class="view-section">
+      <div class="quiz-progress-bar-container">
+        <div id="quiz-progress" class="quiz-progress-bar"></div>
+      </div>
+
+      <div class="quiz-meta">
+        <span id="quiz-question-number">Question 1 of 20</span>
+        <span id="quiz-category-tag" class="badge-pill badge-blue">Hardware</span>
+      </div>
+
+      <div class="content-box">
+        <div class="question-title" id="quiz-question-text">Question text goes here?</div>
+        <div class="choices-list" id="quiz-choices-box"></div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+          <button class="btn btn-secondary" id="quiz-prev-btn" onclick="prevQuizQuestion()">Previous</button>
+          <button class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. QUIZ RESULTS -->
+    <section id="view-quiz-results" class="view-section">
+      <div class="content-box results-hero">
+        <h2 style="margin-bottom: 12px;">🎉 Quiz Complete!</h2>
+        <div class="score-circle">
+          <div class="score-number" id="result-score-text">18/20</div>
+          <div class="score-percent" id="result-percent-text">90%</div>
+        </div>
+        <div id="result-eval-message" style="font-weight: 700; font-size: 1.1rem; margin-bottom: 18px; color: var(--primary);">Excellent Job!</div>
+
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;">
+          <button class="btn btn-primary" onclick="showView('quiz-setup')">🔄 Retake Quiz</button>
+          <button class="btn btn-outline" onclick="showView('progress')">📊 View Weak Areas</button>
+          <button class="btn btn-secondary" onclick="showView('home')">🏠 Dashboard</button>
+        </div>
+      </div>
+
+      <h3 style="margin: 20px 0 12px; color: var(--primary-dark);">📝 Question Breakdown & Explanations</h3>
+      <div id="results-explanations-list"></div>
+    </section>
+
+    <!-- 7. PROGRESS & ANALYTICS -->
+    <section id="view-progress" class="view-section">
+      <div class="section-header">
+        <h2>📊 My Progress & Achievements</h2>
+        <button class="btn btn-secondary" onclick="showView('home')">Back</button>
+      </div>
+
+      <div class="content-box">
+        <h3 style="color:var(--primary-dark); margin-bottom:12px;">📈 Learning Statistics</h3>
+        <div class="quick-stats-row" style="background:#f1f5f9; color:var(--text);">
+          <div class="quick-stat-item">
+            <div class="stat-val" id="prog-total-quizzes">0</div>
+            <div class="stat-lbl">Quizzes Finished</div>
+          </div>
+          <div class="quick-stat-item">
+            <div class="stat-val" id="prog-avg-score">0%</div>
+            <div class="stat-lbl">Average Score</div>
+          </div>
+          <div class="quick-stat-item">
+            <div class="stat-val" id="prog-high-score">0%</div>
+            <div class="stat-lbl">Highest Score</div>
+          </div>
+        </div>
+
+        <h3 style="color:var(--primary-dark); margin: 24px 0 10px;">🎯 Weak-Area Diagnostic</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">Based on your recent mistakes, review these topics:</p>
+        <div id="weak-areas-container"></div>
+
+        <h3 style="color:var(--primary-dark); margin: 24px 0 10px;">🏆 Earned Badges</h3>
+        <div class="badges-grid" id="badges-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Share / QR Modal -->
+  <div class="modal-overlay" id="share-modal" onclick="closeShareModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h3 style="color:var(--primary-dark); margin-bottom:8px;">📲 Share Online Reviewer</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">Scan or share this link with classmates:</p>
+      
+      <div id="qr-code-placeholder" style="margin: 0 auto 16px; width: 160px; height: 160px; background: #f1f5f9; border: 2px dashed #94a3b8; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm);">
+        <svg viewBox="0 0 100 100" width="130" height="130">
+          <rect width="100" height="100" fill="white"/>
+          <path d="M10 10h30v30h-30zM60 10h30v30h-30zM10 60h30v30h-30z" fill="#1e3a8a"/>
+          <path d="M18 18h14v14h-14zM68 18h14v14h-14zM18 68h14v14h-14z" fill="white"/>
+          <path d="M22 22h6v6h-6zM72 22h6v6h-6zM22 72h6v6h-6z" fill="#1e3a8a"/>
+          <rect x="50" y="50" width="10" height="10" fill="#1e3a8a"/>
+          <rect x="70" y="60" width="20" height="10" fill="#1e3a8a"/>
+          <rect x="60" y="80" width="30" height="10" fill="#1e3a8a"/>
+        </svg>
+      </div>
+
+      <input type="text" id="share-url-box" class="search-input" style="width:100%; margin-bottom:12px;" readonly value="https://rmchs-ict7-reviewer.web.app">
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="copyShareUrl()">📋 Copy Link</button>
+        <button class="btn btn-secondary" onclick="closeShareModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <strong>Grade 7 ICT Online Reviewer</strong> • Ramon Magsaysay (Cubao) High School<br>
+    Developed for Grade 7 ICT / Computer Science Learners
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    /* ==========================================================
+       AUTHORITATIVE LEARNING DATA (FROM ATTACHED REVIEWER PDF)
+       ========================================================== */
+    const APP_DATA = {
+      modules: [
+        {
+          id: "mod1",
+          title: "Module 1: Hardware Components of a Computer",
+          sections: [
+            {
+              title: "1. Computer Generations & Pioneers",
+              content: `
+                <p>A computer is a machine that accepts data, processes it, and produces output (<strong>Input &rarr; Processing &rarr; Output</strong>).</p>
+                <table class="lesson-table">
+                  <tr><th>Generation</th><th>Period</th><th>Main Technology</th></tr>
+                  <tr><td>1st Gen</td><td>1946–1958</td><td>Vacuum tubes and magnetic drums</td></tr>
+                  <tr><td>2nd Gen</td><td>1959–1964</td><td>Transistors</td></tr>
+                  <tr><td>3rd Gen</td><td>1965–1970</td><td>Integrated Circuits (IC)</td></tr>
+                  <tr><td>4th Gen</td><td>1971–today</td><td>Microprocessors</td></tr>
+                  <tr><td>5th Gen</td><td>Today–future</td><td>Artificial Intelligence (AI), parallel processing, superconductors</td></tr>
+                </table>
+                <div class="key-note">
+                  <strong>⭐ Key Pioneers:</strong><br>
+                  • <strong>Charles Babbage</strong>: Analytical Engine; Father of today's modern computer.<br>
+                  • <strong>John Napier</strong>: Napier's Bones.<br>
+                  • <strong>Blaise Pascal</strong>: Pascal's Calculator.<br>
+                  • <strong>Gottfried Leibniz</strong>: Leibniz Calculator.<br>
+                  • <strong>T. S. Kilby</strong>: Development of the Integrated Circuit (IC).
+                </div>
+              `,
+              quickCheck: {
+                q: "Who is recognized as the 'Father of today's modern computer'?",
+                choices: ["Blaise Pascal", "Charles Babbage", "John Napier", "T. S. Kilby"],
+                answer: 1,
+                explanation: "Charles Babbage created the Analytical Engine and is identified as the Father of today's modern computer."
+              }
+            },
+            {
+              title: "2. Memory, Storage & System Unit",
+              content: `
+                <p><strong>System Unit Components:</strong></p>
+                <ul style="margin-left: 20px; font-size: 0.9rem;">
+                  <li><strong>CPU (Central Processing Unit)</strong>: Brain of the computer; manages parts and performs arithmetic-logical operations.</li>
+                  <li><strong>Motherboard</strong>: The main circuit board to which components are connected.</li>
+                  <li><strong>Cache</strong>: High-speed area for quick access to data.</li>
+                  <li><strong>Modem</strong>: Connects the computer to a broadband network/Internet.</li>
+                </ul>
+                <table class="lesson-table">
+                  <tr><th>Category</th><th>Devices</th><th>Function</th></tr>
+                  <tr><td><strong>Memory</strong></td><td>RAM, ROM</td><td>RAM = Read/Write hardware memory; ROM = Permanent read-only memory</td></tr>
+                  <tr><td><strong>Storage</strong></td><td>HDD, USB, CD, DVD, Blu-ray, Memory Card</td><td>Permanent data storage and transfer</td></tr>
+                  <tr><td><strong>Input</strong></td><td>Keyboard, Mouse, Scanner, Microphone, Webcam</td><td>Sends data/commands INTO the computer</td></tr>
+                  <tr><td><strong>Output</strong></td><td>Monitor, Printer, Speaker, Projector</td><td>Presents information FROM the computer</td></tr>
+                </table>
+              `,
+              quickCheck: {
+                q: "Which memory is permanent and used primarily for reading?",
+                choices: ["RAM", "ROM", "HDD", "USB Flash Drive"],
+                answer: 1,
+                explanation: "ROM (Read-Only Memory) is permanent internal memory used primarily for reading."
+              }
+            }
+          ]
+        },
+        {
+          id: "mod2",
+          title: "Module 2: Software & Peopleware",
+          sections: [
+            {
+              title: "1. Software Categories & 5 System Software Types",
+              content: `
+                <p><strong>Computer Software</strong> is a set of instructions that tells the computer what to do.</p>
+                <div class="key-note">
+                  <strong>💡 Memory Aid:</strong><br>
+                  • <strong>System Software</strong> = Makes the computer work.<br>
+                  • <strong>Application Software</strong> = Helps the user do a specific task (e.g., Word processor, Payroll).
+                </div>
+                <table class="lesson-table">
+                  <tr><th>System Software Type</th><th>Function & Examples</th></tr>
+                  <tr><td><strong>1. Operating System</strong></td><td>Manages resources & program execution (Windows 10, Linux, iOS, Ubuntu)</td></tr>
+                  <tr><td><strong>2. Device Drivers</strong></td><td>Controls attached hardware (Display, sound card, printer)</td></tr>
+                  <tr><td><strong>3. Firmware</strong></td><td>Permanent software on hardware (BIOS, UEFI)</td></tr>
+                  <tr><td><strong>4. Translators</strong></td><td>Translates high-level source code into machine language (Java, C++, Python)</td></tr>
+                  <tr><td><strong>5. Utility Software</strong></td><td>Analyzes, optimizes, and maintains computer (Antivirus, disk cleanup)</td></tr>
+                </table>
+              `,
+              quickCheck: {
+                q: "What type of software is the BIOS?",
+                choices: ["Operating System", "Device Driver", "Firmware", "Shareware"],
+                answer: 2,
+                explanation: "BIOS (Basic Input-Output System) is an example of permanent firmware embedded into read-only memory."
+              }
+            },
+            {
+              title: "2. Software Classifications & Peopleware",
+              content: `
+                <table class="lesson-table">
+                  <tr><th>Software License</th><th>Meaning</th></tr>
+                  <tr><td><strong>Freeware</strong></td><td>Available for use without charge.</td></tr>
+                  <tr><td><strong>Shareware</strong></td><td>Distributed for users to try before purchase.</td></tr>
+                  <tr><td><strong>Open-Source</strong></td><td>Source code is available to inspect, modify, and distribute.</td></tr>
+                  <tr><td><strong>Closed-Source</strong></td><td>Source code is not openly available.</td></tr>
+                </table>
+                <p><strong>Peopleware Roles:</strong></p>
+                <ul style="margin-left: 20px; font-size: 0.9rem;">
+                  <li><strong>Programmer</strong>: Writes computer programs using programming languages.</li>
+                  <li><strong>Technician</strong>: Performs technical repair and maintenance work.</li>
+                  <li><strong>Server Administrator</strong>: Manages and maintains computer servers.</li>
+                  <li><strong>Assembler</strong>: Involved in assembling computer-related components.</li>
+                </ul>
+              `,
+              quickCheck: {
+                q: "Software whose source code is open for anyone to modify is called:",
+                choices: ["Freeware", "Shareware", "Open-Source Software", "Firmware"],
+                answer: 2,
+                explanation: "Open-source software provides public access to its source code under its license."
+              }
+            }
+          ]
+        },
+        {
+          id: "mod3",
+          title: "Module 3: Computer Malware & Viruses",
+          sections: [
+            {
+              title: "1. Malware vs. Virus & Major Types",
+              content: `
+                <div class="key-note">
+                  <strong>⚠️ Golden Rule:</strong> Malware is the general category; a virus is one specific type that can self-replicate by inserting its code into other programs. <em>All viruses are malware, but not all malware are viruses!</em>
+                </div>
+                <table class="lesson-table">
+                  <tr><th>Malware Type</th><th>Distinct Behavior</th></tr>
+                  <tr><td><strong>Worm</strong></td><td>Self-replicating program that spreads across networks.</td></tr>
+                  <tr><td><strong>Ransomware</strong></td><td>Restricts access to data and demands payment (cryptocurrency).</td></tr>
+                  <tr><td><strong>Scareware</strong></td><td>Frightens users into buying fake software.</td></tr>
+                  <tr><td><strong>Trojan</strong></td><td>Disguises itself as legitimate software.</td></tr>
+                  <tr><td><strong>Spyware</strong></td><td>Secretly collects user information.</td></tr>
+                  <tr><td><strong>Adware</strong></td><td>Displays unwanted advertisements.</td></tr>
+                  <tr><td><strong>Fileless</strong></td><td>Operates in memory without downloading files.</td></tr>
+                </table>
+              `,
+              quickCheck: {
+                q: "Which malware locks data and demands payment to restore access?",
+                choices: ["Spyware", "Adware", "Ransomware", "Worm"],
+                answer: 2,
+                explanation: "Ransomware restricts access to files/computer and demands a ransom payment."
+              }
+            },
+            {
+              title: "2. Virus Types, Symptoms & Protection",
+              content: `
+                <p><strong>Virus Types:</strong> Boot Sector, Polymorphic (changes code), Overwrite, Multipartite, Network, File Infector, Direct Action, Resident (memory-resident), Browser Hijacker, Web Scripting.</p>
+                <div class="key-note">
+                  <strong>🚨 Symptoms:</strong> Slow performance, reduced RAM, unknown files, disappearing hard drive space, boot failure.<br>
+                  <strong>🛡️ Protection:</strong> Install/update Antivirus (Norton, Avira, MalwareBytes, Windows Security), avoid unsafe websites, never open suspicious attachments.
+                </div>
+              `,
+              quickCheck: {
+                q: "What virus changes its code each time it executes to evade detection?",
+                choices: ["Direct Action Virus", "Polymorphic Virus", "Resident Virus", "Boot Sector Virus"],
+                answer: 1,
+                explanation: "Polymorphic viruses change their code every time they execute to evade antivirus scanners."
+              }
+            }
+          ]
+        },
+        {
+          id: "mod4",
+          title: "Module 4: Getting to Know Microsoft Word",
+          sections: [
+            {
+              title: "1. Interface & Document Views",
+              content: `
+                <p><strong>Microsoft Word</strong> is a word-processing application used to create documents such as letters and résumés.</p>
+                <ul style="margin-left:20px; font-size:0.9rem;">
+                  <li><strong>Ribbon</strong>: Contains tabs (Home, Insert, etc.) and command groups.</li>
+                  <li><strong>Quick Access Toolbar</strong>: Quick access to Save, Undo (Ctrl+Z), and Redo (Ctrl+Y).</li>
+                  <li><strong>Backstage View</strong>: Accessed via <strong>File</strong> tab for New, Open, Save, Print, Share, Export, and Close.</li>
+                  <li><strong>Document Pane</strong>: Main typing and editing area.</li>
+                  <li><strong>Document Views</strong>: Read Mode, Print Layout (Default), and Web Layout.</li>
+                </ul>
+              `,
+              quickCheck: {
+                q: "What is the default document view in Microsoft Word?",
+                choices: ["Read Mode", "Web Layout", "Print Layout", "Backstage View"],
+                answer: 2,
+                explanation: "Print Layout is the default view in Microsoft Word, displaying how the document looks when printed."
+              }
+            },
+            {
+              title: "2. Document Formatting & Page Setup",
+              content: `
+                <table class="lesson-table">
+                  <tr><th>Setup Item</th><th>Default Setting in Lesson</th></tr>
+                  <tr><td><strong>Paper Size</strong></td><td>8.5 &times; 11 inches (Letter)</td></tr>
+                  <tr><td><strong>Orientation</strong></td><td>Portrait (vertical)</td></tr>
+                  <tr><td><strong>Margins</strong></td><td>1 inch on all sides</td></tr>
+                </table>
+                <div class="key-note">
+                  <strong>⌨️ Essential Shortcuts:</strong><br>
+                  • <strong>Ctrl + A</strong>: Select All &nbsp;|&nbsp; <strong>Ctrl + C</strong>: Copy &nbsp;|&nbsp; <strong>Ctrl + V</strong>: Paste<br>
+                  • <strong>Ctrl + Z</strong>: Undo &nbsp;|&nbsp; <strong>Ctrl + Y</strong>: Redo &nbsp;|&nbsp; <strong>Ctrl + U</strong>: Underline<br>
+                  • <strong>Backspace</strong>: Deletes text to left &nbsp;|&nbsp; <strong>Delete</strong>: Deletes text to right
+                </div>
+              `,
+              quickCheck: {
+                q: "Which key deletes text to the left of the insertion point?",
+                choices: ["Delete", "Backspace", "Spacebar", "Enter"],
+                answer: 1,
+                explanation: "Backspace deletes characters to the left of the insertion point; Delete deletes to the right."
+              }
+            }
+          ]
+        }
+      ],
+
+      glossary: [
+        { term: "Computer", cat: "HARDWARE", def: "A machine or device that accepts data, processes it, and produces output.", key: "Input -> Processing -> Output" },
+        { term: "CPU", cat: "HARDWARE", def: "Central Processing Unit: manages computer parts and performs arithmetic-logical operations.", key: "Brain of the computer" },
+        { term: "Motherboard", cat: "HARDWARE", def: "The main/basic circuit board to which computer components are connected.", key: "Main circuit board" },
+        { term: "Microprocessor", cat: "HARDWARE", def: "An integrated circuit containing the core functions of the CPU.", key: "Performs processing" },
+        { term: "RAM", cat: "HARDWARE", def: "Hardware memory that allows information to be stored and retrieved.", key: "Temporary memory" },
+        { term: "ROM", cat: "HARDWARE", def: "Permanent internal memory used primarily for reading.", key: "Permanent read-only" },
+        { term: "Cache", cat: "HARDWARE", def: "High-speed memory area for quick access to data.", key: "High-speed data access" },
+        { term: "Charles Babbage", cat: "HARDWARE", def: "Creator of the Analytical Engine; Father of today's modern computer.", key: "Father of modern computer" },
+        { term: "T. S. Kilby", cat: "HARDWARE", def: "Inventor involved in the development of the Integrated Circuit (IC).", key: "Integrated Circuit Pioneer" },
+        { term: "Scanner", cat: "HARDWARE", def: "Input device that scans documents/photos and converts them into digital form.", key: "Paper -> Digital" },
+        { term: "Operating System (OS)", cat: "SOFTWARE", def: "The most important software that acts as an intermediary between user and hardware.", key: "Intermediary software" },
+        { term: "Device Driver", cat: "SOFTWARE", def: "Software that controls a particular hardware device attached to the computer.", key: "Hardware controller" },
+        { term: "Firmware", cat: "SOFTWARE", def: "Permanent software embedded into read-only memory and stored on a hardware device.", key: "Embedded software" },
+        { term: "BIOS", cat: "SOFTWARE", def: "Basic Input-Output System; an example of firmware.", key: "Firmware example" },
+        { term: "Freeware", cat: "SOFTWARE", def: "Software available for use without charge.", key: "Free software" },
+        { term: "Shareware", cat: "SOFTWARE", def: "Software distributed for users to try before possible purchase.", key: "Try before you buy" },
+        { term: "Open-Source Software", cat: "SOFTWARE", def: "Software whose source code is made available for users to inspect and modify.", key: "Public source code" },
+        { term: "Malware", cat: "MALWARE", def: "General term for any malicious software designed to harm or exploit a computer.", key: "Malicious software" },
+        { term: "Computer Virus", cat: "MALWARE", def: "A type of malware that self-replicates by inserting code into other programs.", key: "Self-replicating malware" },
+        { term: "Worm", cat: "MALWARE", def: "A standalone malware program that replicates and spreads across networks.", key: "Spreads via network" },
+        { term: "Ransomware", cat: "MALWARE", def: "Malware that demands payment, usually cryptocurrency, to regain access to files.", key: "Demands ransom payment" },
+        { term: "Trojan", cat: "MALWARE", def: "Malware disguised as legitimate software to trick users into executing it.", key: "Disguised software" },
+        { term: "Scareware", cat: "MALWARE", def: "Malware that frightens users into buying unnecessary software.", key: "Frightens users" },
+        { term: "Polymorphic Virus", cat: "MALWARE", def: "A virus that changes its code each time it executes to evade detection.", key: "Changes code" },
+        { term: "Microsoft Word", cat: "MSWORD", def: "A word-processing application used to compose, edit, format, and organize documents.", key: "Word processor" },
+        { term: "Ribbon", cat: "MSWORD", def: "The interface area organizing Word commands into tabs and command groups.", key: "Tabs and Groups" },
+        { term: "Quick Access Toolbar", cat: "MSWORD", def: "Toolbar providing quick access to commands like Save, Undo, and Redo.", key: "Save, Undo, Redo" },
+        { term: "Backstage View", cat: "MSWORD", def: "Document management area accessed through the File tab.", key: "File Tab commands" },
+        { term: "Insertion Point", cat: "MSWORD", def: "The blinking vertical line indicating where text will be entered.", key: "Blinking line" },
+        { term: "Print Layout", cat: "MSWORD", def: "The default document view showing how pages will look when printed.", key: "Default Word view" }
+      ],
+
+      questions: [
+        {
+          q: "What is the primary electronic component of First Generation computers (1946–1958)?",
+          choices: ["Transistors", "Vacuum tubes and magnetic drums", "Integrated Circuits", "Microprocessors"],
+          answer: 1,
+          cat: "HARDWARE",
+          explanation: "First generation computers used vacuum tubes for circuitry and magnetic drums for memory."
+        },
+        {
+          q: "Who is recognized in the module as the 'Father of today's modern computer'?",
+          choices: ["John Napier", "Gottfried Leibniz", "Charles Babbage", "Blaise Pascal"],
+          answer: 2,
+          cat: "HARDWARE",
+          explanation: "Charles Babbage conceived the Analytical Engine and is known as the Father of modern computers."
+        },
+        {
+          q: "Which computer component is described as the 'Brain of the computer'?",
+          choices: ["Motherboard", "Central Processing Unit (CPU)", "Hard Disk Drive (HDD)", "RAM"],
+          answer: 1,
+          cat: "HARDWARE",
+          explanation: "The CPU manages computer parts and performs arithmetic-logical operations, acting as the brain."
+        },
+        {
+          q: "Which memory type is permanent, internal, and used primarily for reading?",
+          choices: ["RAM", "ROM", "Flash Drive", "Cache"],
+          answer: 1,
+          cat: "HARDWARE",
+          explanation: "ROM (Read-Only Memory) stores permanent instructions that cannot be easily modified."
+        },
+        {
+          q: "Which of the following is an OUTPUT device?",
+          choices: ["Webcam", "Microphone", "Projector", "Touchpad"],
+          answer: 2,
+          cat: "HARDWARE",
+          explanation: "A projector presents visual data FROM the computer onto a screen, making it an output device."
+        },
+        {
+          q: "What type of software acts as an intermediary between the user and computer hardware?",
+          choices: ["Application Software", "Operating System (OS)", "Shareware", "Malware"],
+          answer: 1,
+          cat: "SOFTWARE",
+          explanation: "The Operating System is system software that manages resources and links hardware to users."
+        },
+        {
+          q: "BIOS is an example of which type of system software?",
+          choices: ["Device Driver", "Firmware", "Utility Software", "Translator"],
+          answer: 1,
+          cat: "SOFTWARE",
+          explanation: "BIOS (Basic Input-Output System) is permanent firmware stored in read-only memory."
+        },
+        {
+          q: "Software distributed for users to try before possible purchase is known as:",
+          choices: ["Freeware", "Shareware", "Open-Source Software", "Closed-Source Software"],
+          answer: 1,
+          cat: "SOFTWARE",
+          explanation: "Shareware allows users a trial evaluation before purchasing or registering."
+        },
+        {
+          q: "Which peopleware role writes computer programs using programming languages?",
+          choices: ["Technician", "Programmer", "Assembler", "Server Administrator"],
+          answer: 1,
+          cat: "SOFTWARE",
+          explanation: "A programmer is responsible for coding instructions in languages like C++, Java, or Python."
+        },
+        {
+          q: "Which statement accurately describes the relationship between Malware and Viruses?",
+          choices: [
+            "All malware are viruses, but not all viruses are malware.",
+            "All viruses are malware, but not all malware are viruses.",
+            "Viruses and malware are completely unrelated.",
+            "Malware only affects hardware; viruses affect software."
+          ],
+          answer: 1,
+          cat: "MALWARE",
+          explanation: "Malware is the umbrella term for malicious software; a virus is just one specific self-replicating type."
+        },
+        {
+          q: "Which malware restricts access to a computer or data and demands cryptocurrency payment?",
+          choices: ["Worm", "Ransomware", "Adware", "Scareware"],
+          answer: 1,
+          cat: "MALWARE",
+          explanation: "Ransomware encrypts/restricts access and demands a ransom payment to release the data."
+        },
+        {
+          q: "What type of malware disguises itself as legitimate software to trick users?",
+          choices: ["Trojan", "Spyware", "Fileless Malware", "Network Virus"],
+          answer: 0,
+          cat: "MALWARE",
+          explanation: "A Trojan horse hides its malicious payload inside what appears to be a safe, legitimate program."
+        },
+        {
+          q: "What type of virus changes its code each time it executes to evade antivirus programs?",
+          choices: ["Direct Action Virus", "Polymorphic Virus", "Resident Virus", "Boot Sector Virus"],
+          answer: 1,
+          cat: "MALWARE",
+          explanation: "Polymorphic viruses mutate and alter their signature each execution to avoid signature detection."
+        },
+        {
+          q: "In Microsoft Word, which area organizes commands into tabs and command groups?",
+          choices: ["Document Pane", "Ribbon", "Status Bar", "Ruler"],
+          answer: 1,
+          cat: "MSWORD",
+          explanation: "The Ribbon sits near the top of Word and groups tools into logical tabs and command groups."
+        },
+        {
+          q: "Which keyboard shortcut is used to select all text in a Word document?",
+          choices: ["Ctrl + C", "Ctrl + V", "Ctrl + A", "Ctrl + Z"],
+          answer: 2,
+          cat: "MSWORD",
+          explanation: "Ctrl + A is the universal shortcut for Select All."
+        },
+        {
+          q: "Which key deletes text to the left of the blinking insertion point?",
+          choices: ["Delete", "Backspace", "Enter", "Spacebar"],
+          answer: 1,
+          cat: "MSWORD",
+          explanation: "Backspace deletes characters to the left; the Delete key removes characters to the right."
+        },
+        {
+          q: "What is the default paper size specified in the Grade 7 Word lesson?",
+          choices: ["A4 (8.27 x 11.69 in)", "Letter (8.5 x 11 in)", "Legal (8.5 x 14 in)", "Executive"],
+          answer: 1,
+          cat: "MSWORD",
+          explanation: "The default document setup in the lesson is Letter size (8.5 x 11 inches)."
+        },
+        {
+          q: "What are the default margins on all sides in Microsoft Word as taught in the lesson?",
+          choices: ["0.5 inch", "1 inch", "1.5 inches", "2 inches"],
+          answer: 1,
+          cat: "MSWORD",
+          explanation: "The standard default margin setting is 1 inch (top, bottom, left, right)."
+        },
+        {
+          q: "Which view is accessed through the File tab for opening, saving, and printing documents?",
+          choices: ["Print Layout", "Backstage View", "Web Layout", "Read Mode"],
+          answer: 1,
+          cat: "MSWORD",
+          explanation: "Backstage View is opened by clicking the File tab and provides document management controls."
+        },
+        {
+          q: "What keyboard shortcut reverses the last Undo action (Redo)?",
+          choices: ["Ctrl + Z", "Ctrl + Y", "Ctrl + R", "Ctrl + U"],
+          answer: 1,
+          cat: "MSWORD",
+          explanation: "Ctrl + Y is Redo, while Ctrl + Z is Undo."
+        }
+      ]
+    };
+
+    /* ==========================================================
+       APP STATE & LOCAL STORAGE
+       ========================================================== */
+    let state = {
+      activeTab: 0,
+      fcIndex: 0,
+      fcList: [...APP_DATA.glossary],
+      quizQuestions: [],
+      quizCurrentIndex: 0,
+      userAnswers: [],
+      stats: {
+        quizzesTaken: 0,
+        highestScore: 0,
+        streak: 0,
+        totalScoreSum: 0,
+        categoryMistakes: { HARDWARE: 0, SOFTWARE: 0, MALWARE: 0, MSWORD: 0 },
+        unlockedBadges: []
+      }
+    };
+
+    // Load LocalStorage
+    function loadSavedProgress() {
+      const saved = localStorage.getItem('ict7_reviewer_stats');
+      if (saved) {
+        try {
+          state.stats = Object.assign(state.stats, JSON.parse(saved));
+        } catch (e) { console.error(e); }
+      }
+      updateDashboardStats();
+    }
+
+    function saveProgress() {
+      localStorage.setItem('ict7_reviewer_stats', JSON.stringify(state.stats));
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      document.getElementById('dash-quizzes').innerText = state.stats.quizzesTaken;
+      document.getElementById('dash-highest').innerText = state.stats.highestScore + '%';
+      document.getElementById('dash-streak').innerText = state.stats.streak + '🔥';
+      
+      const avg = state.stats.quizzesTaken > 0 ? Math.round(state.stats.totalScoreSum / state.stats.quizzesTaken) : 0;
+      document.getElementById('prog-total-quizzes').innerText = state.stats.quizzesTaken;
+      document.getElementById('prog-avg-score').innerText = avg + '%';
+      document.getElementById('prog-high-score').innerText = state.stats.highestScore + '%';
+
+      renderWeakAreas();
+      renderBadges();
+    }
+
+    /* ==========================================================
+       VIEW ROUTING
+       ========================================================== */
+    function showView(viewId) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      if (viewId === 'lessons') renderLessonContent();
+      if (viewId === 'glossary') renderGlossary();
+      if (viewId === 'flashcards') renderFlashcard();
+      if (viewId === 'progress') updateDashboardStats();
+    }
+
+    /* ==========================================================
+       LESSONS RENDERER
+       ========================================================== */
+    function switchLessonTab(tabIdx) {
+      state.activeTab = tabIdx;
+      document.querySelectorAll('.module-tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === tabIdx);
+      });
+      renderLessonContent();
+    }
+
+    function renderLessonContent() {
+      const container = document.getElementById('lesson-content-area');
+      const mod = APP_DATA.modules[state.activeTab];
+      let html = `<h2 style="color:var(--primary-dark); margin-bottom:16px;">${mod.title}</h2>`;
+
+      mod.sections.forEach((sec, sIdx) => {
+        html += `
+          <div class="content-box lesson-card">
+            <h3>📖 ${sec.title}</h3>
+            <div>${sec.content}</div>
+            
+            <div class="quick-check-box">
+              <div class="quick-check-header">⚡ Quick Check</div>
+              <p style="font-weight:600; margin-bottom:8px;">${sec.quickCheck.q}</p>
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                ${sec.quickCheck.choices.map((c, cIdx) => `
+                  <button class="choice-btn" style="padding:8px 12px; font-size:0.88rem;" onclick="checkQuickCheck(${state.activeTab}, ${sIdx}, ${cIdx}, this)">
+                    <span class="choice-letter" style="width:22px; height:22px; font-size:0.75rem;">${['A','B','C','D'][cIdx]}</span>
+                    <span>${c}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div id="qc-feedback-${state.activeTab}-${sIdx}" style="margin-top:8px; font-size:0.85rem; display:none;"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function checkQuickCheck(mIdx, sIdx, userChoice, btnElem) {
+      const qc = APP_DATA.modules[mIdx].sections[sIdx].quickCheck;
+      const feedback = document.getElementById(`qc-feedback-${mIdx}-${sIdx}`);
+      feedback.style.display = 'block';
+
+      if (userChoice === qc.answer) {
+        feedback.innerHTML = `<span style="color:var(--success); font-weight:700;">✅ Correct!</span> ${qc.explanation}`;
+        btnElem.style.borderColor = 'var(--success)';
+        btnElem.style.background = '#dcfce7';
+      } else {
+        feedback.innerHTML = `<span style="color:var(--danger); font-weight:700;">❌ Incorrect.</span> ${qc.explanation}`;
+        btnElem.style.borderColor = 'var(--danger)';
+        btnElem.style.background = '#fee2e2';
+      }
+    }
+
+    /* ==========================================================
+       GLOSSARY & TEXT-TO-SPEECH
+       ========================================================== */
+    function renderGlossary() {
+      filterGlossary();
+    }
+
+    function filterGlossary() {
+      const q = (document.getElementById('glossary-search').value || '').toLowerCase();
+      const cat = document.getElementById('glossary-category').value;
+      const listElem = document.getElementById('glossary-list');
+
+      const filtered = APP_DATA.glossary.filter(item => {
+        const matchesQuery = item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q);
+        const matchesCat = (cat === 'ALL' || item.cat === cat);
+        return matchesQuery && matchesCat;
+      });
+
+      listElem.innerHTML = filtered.map(item => `
+        <div class="term-card">
+          <div class="term-header">
+            <span class="term-name">${item.term}</span>
+            <button class="icon-btn" style="background:var(--border); color:var(--text); padding:4px 8px; font-size:0.75rem;" onclick="speakText('${item.term}. ${item.def}')">🔊</button>
+          </div>
+          <span class="badge-pill badge-blue" style="font-size:0.68rem;">${item.cat}</span>
+          <div class="term-def">${item.def}</div>
+          <div class="term-key">💡 Key: ${item.key}</div>
+        </div>
+      `).join('');
+    }
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.95;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Text-to-speech is not supported by your current browser.");
+      }
+    }
+
+    /* ==========================================================
+       FLASHCARDS LOGIC
+       ========================================================== */
+    function renderFlashcard() {
+      if (state.fcList.length === 0) state.fcList = [...APP_DATA.glossary];
+      const card = state.fcList[state.fcIndex];
+      const inner = document.getElementById('flashcard-card');
+      inner.classList.remove('flipped');
+
+      document.getElementById('fc-category').innerText = card.cat;
+      document.getElementById('fc-front-text').innerText = `What is ${card.term}?`;
+      document.getElementById('fc-back-text').innerHTML = `<strong>${card.term}</strong><br><br>${card.def}<br><br><span style="font-size:0.85rem; opacity:0.9;">💡 <em>${card.key}</em></span>`;
+      document.getElementById('flashcard-counter').innerText = `Card ${state.fcIndex + 1} of ${state.fcList.length}`;
+    }
+
+    function flipFlashcard() {
+      document.getElementById('flashcard-card').classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = state.fcList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.fcList[i], state.fcList[j]] = [state.fcList[j], state.fcList[i]];
+      }
+      state.fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function speakCurrentCard() {
+      const card = state.fcList[state.fcIndex];
+      speakText(`${card.term}. ${card.def}`);
+    }
+
+    /* ==========================================================
+       QUIZ ENGINE & RANDOMIZATION
+       ========================================================== */
+    function startQuiz(count) {
+      let pool = JSON.parse(JSON.stringify(APP_DATA.questions));
+      // Shuffle pool
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      state.quizQuestions = pool.slice(0, Math.min(count, pool.length));
+      state.quizCurrentIndex = 0;
+      state.userAnswers = new Array(state.quizQuestions.length).fill(null);
+
+      showView('quiz-active');
+      renderQuizQuestion();
+    }
+
+    function startChallengeMode() {
+      // Pick tricky scenario and malware/word questions
+      let pool = APP_DATA.questions.filter(q => q.cat === 'MALWARE' || q.cat === 'MSWORD' || q.cat === 'HARDWARE');
+      startQuiz(pool.length);
+    }
+
+    function renderQuizQuestion() {
+      const q = state.quizQuestions[state.quizCurrentIndex];
+      const total = state.quizQuestions.length;
+      const progressPct = ((state.quizCurrentIndex + 1) / total) * 100;
+
+      document.getElementById('quiz-progress').style.width = progressPct + '%';
+      document.getElementById('quiz-question-number').innerText = `Question ${state.quizCurrentIndex + 1} of ${total}`;
+      document.getElementById('quiz-category-tag').innerText = q.cat;
+      document.getElementById('quiz-question-text').innerText = q.q;
+
+      const choicesBox = document.getElementById('quiz-choices-box');
+      choicesBox.innerHTML = q.choices.map((choiceText, cIdx) => {
+        const isSelected = state.userAnswers[state.quizCurrentIndex] === cIdx;
+        return `
+          <button class="choice-btn ${isSelected ? 'selected' : ''}" onclick="selectQuizChoice(${cIdx})">
+            <span class="choice-letter">${['A','B','C','D'][cIdx]}</span>
+            <span>${choiceText}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quiz-prev-btn').style.visibility = state.quizCurrentIndex > 0 ? 'visible' : 'hidden';
+      document.getElementById('quiz-next-btn').innerText = state.quizCurrentIndex === total - 1 ? 'Submit Quiz 🏁' : 'Next ➡️';
+    }
+
+    function selectQuizChoice(cIdx) {
+      state.userAnswers[state.quizCurrentIndex] = cIdx;
+      renderQuizQuestion();
+    }
+
+    function prevQuizQuestion() {
+      if (state.quizCurrentIndex > 0) {
+        state.quizCurrentIndex--;
+        renderQuizQuestion();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (state.quizCurrentIndex < state.quizQuestions.length - 1) {
+        state.quizCurrentIndex++;
+        renderQuizQuestion();
+      } else {
+        submitQuiz();
+      }
+    }
+
+    function submitQuiz() {
+      let correctCount = 0;
+      state.quizQuestions.forEach((q, i) => {
+        if (state.userAnswers[i] === q.answer) {
+          correctCount++;
+        } else {
+          state.stats.categoryMistakes[q.cat] = (state.stats.categoryMistakes[q.cat] || 0) + 1;
+        }
+      });
+
+      const total = state.quizQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      // Update stats
+      state.stats.quizzesTaken++;
+      state.stats.totalScoreSum += pct;
+      if (pct > state.stats.highestScore) state.stats.highestScore = pct;
+      if (pct >= 75) state.stats.streak++;
+      else state.stats.streak = 0;
+
+      // Check Badges
+      unlockBadges(pct, state.stats.quizzesTaken, state.stats.streak);
+      saveProgress();
+
+      // Display Results
+      document.getElementById('result-score-text').innerText = `${correctCount}/${total}`;
+      document.getElementById('result-percent-text').innerText = `${pct}%`;
+      
+      let evalMsg = "Good effort! Keep reviewing to improve.";
+      if (pct === 100) evalMsg = "🌟 Perfect Score! Excellent mastery of ICT 7!";
+      else if (pct >= 90) evalMsg = "🎉 Outstanding! You are well-prepared!";
+      else if (pct >= 75) evalMsg = "👍 Great job! You passed with confidence.";
+      document.getElementById('result-eval-message').innerText = evalMsg;
+
+      // Explanations
+      const expList = document.getElementById('results-explanations-list');
+      expList.innerHTML = state.quizQuestions.map((q, i) => {
+        const userAns = state.userAnswers[i];
+        const isRight = userAns === q.answer;
+        const userAnsText = userAns !== null ? q.choices[userAns] : "No answer";
+        const correctAnsText = q.choices[q.answer];
+
+        return `
+          <div class="explanation-item ${isRight ? 'is-correct' : 'is-wrong'}">
+            <div style="font-weight:700; margin-bottom:4px;">Q${i+1}. ${q.q}</div>
+            <div style="font-size:0.85rem; margin-bottom:4px;">
+              Your Answer: <strong>${userAnsText}</strong> ${isRight ? '✅' : '❌'}
+            </div>
+            ${!isRight ? `<div style="font-size:0.85rem; color:var(--success); font-weight:700;">Correct Answer: ${correctAnsText}</div>` : ''}
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px;">💡 <em>Why?</em> ${q.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      showView('quiz-results');
+    }
+
+    /* ==========================================================
+       WEAK AREAS & BADGES
+       ========================================================== */
+    function renderWeakAreas() {
+      const container = document.getElementById('weak-areas-container');
+      const m = state.stats.categoryMistakes;
+      const topics = [
+        { cat: "HARDWARE", label: "Computer Hardware & System Unit", count: m.HARDWARE || 0, tab: 0 },
+        { cat: "SOFTWARE", label: "Software & Peopleware Classifications", count: m.SOFTWARE || 0, tab: 1 },
+        { cat: "MALWARE", label: "Computer Malware & Virus Prevention", count: m.MALWARE || 0, tab: 2 },
+        { cat: "MSWORD", label: "Microsoft Word Interface & Formatting", count: m.MSWORD || 0, tab: 3 }
+      ];
+
+      container.innerHTML = topics.map(t => {
+        let statusBadge = `<span class="badge-pill badge-green">Mastered</span>`;
+        if (t.count > 3) statusBadge = `<span class="badge-pill badge-red">🔴 Needs Review (${t.count} mistakes)</span>`;
+        else if (t.count > 0) statusBadge = `<span class="badge-pill badge-amber">🟡 Practice More (${t.count} mistakes)</span>`;
+
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:white; border:1px solid var(--border); padding:12px; border-radius:var(--radius-sm); margin-bottom:8px;">
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">${t.label}</div>
+              ${statusBadge}
+            </div>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.75rem;" onclick="showView('lessons'); switchLessonTab(${t.tab});">Review</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function unlockBadges(scorePct, totalQuizzes, streak) {
+      let b = state.stats.unlockedBadges || [];
+      if (totalQuizzes >= 1 && !b.includes('b1')) b.push('b1');
+      if (scorePct >= 90 && !b.includes('b2')) b.push('b2');
+      if (streak >= 3 && !b.includes('b3')) b.push('b3');
+      if (scorePct === 100 && !b.includes('b4')) b.push('b4');
+      if (totalQuizzes >= 5 && !b.includes('b5')) b.push('b5');
+      state.stats.unlockedBadges = b;
+    }
+
+    function renderBadges() {
+      const container = document.getElementById('badges-container');
+      const bList = state.stats.unlockedBadges || [];
+      const allBadges = [
+        { id: 'b1', icon: '🏆', title: 'First Quiz', desc: 'Completed 1 quiz' },
+        { id: 'b2', icon: '⭐', title: '90% Club', desc: 'Scored 90% or higher' },
+        { id: 'b3', icon: '🔥', title: '3-Streak', desc: '3 consecutive passes' },
+        { id: 'b4', icon: '🎯', title: 'Perfect 100%', desc: 'Aced a quiz completely' },
+        { id: 'b5', icon: '📚', title: 'Master Reviewer', desc: 'Completed 5+ quizzes' }
+      ];
+
+      container.innerHTML = allBadges.map(item => {
+        const isUnlocked = bList.includes(item.id);
+        return `
+          <div class="badge-card ${isUnlocked ? 'unlocked' : ''}">
+            <div class="badge-icon">${item.icon}</div>
+            <div class="badge-title">${item.title}</div>
+            <div class="badge-status">${isUnlocked ? '✅ Unlocked' : '🔒 Locked'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==========================================================
+       SHARING & MODAL
+       ========================================================== */
+    function openShareModal() {
+      document.getElementById('share-modal').classList.add('active');
+    }
+    function closeShareModal(e) {
+      document.getElementById('share-modal').classList.remove('active');
+    }
+    function copyShareUrl() {
+      const urlBox = document.getElementById('share-url-box');
+      urlBox.select();
+      navigator.clipboard.writeText(urlBox.value).then(() => {
+        alert("Reviewer link copied to clipboard!");
+      });
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedProgress();
+    });
+  </script>
+</body>
+</html>
